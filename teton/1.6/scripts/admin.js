@@ -66,4 +66,4 @@ function featureFlag(){
 }
 
 showhidelogin()
-// featureFlag()
+featureFlag()
