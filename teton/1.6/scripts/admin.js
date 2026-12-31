@@ -1,5 +1,22 @@
 async function login(username, password) {
-    try{
+    
+ const errormsg = document.querySelector(".errorMessage");
+    errormsg.innerText = "";
+
+    // Public portfolio demonstration only
+    if (DEMO_LOGIN) {
+        if (username === "admin" && password === "qwerty") {
+            sessionStorage.setItem("username", username);
+            showhidelogin();
+        } else {
+            errormsg.innerText = "Invalid username and password.";
+        }
+
+        return;
+    }
+
+
+try{
     loginurl = `${userDataUrl}?username=${username}&password=${password}`
     const response = await fetch(loginurl);
     if (response.ok) {
@@ -48,5 +65,5 @@ function featureFlag(){
     }
 }
 
-// showhidelogin()
+showhidelogin()
 // featureFlag()
